@@ -34,7 +34,7 @@ AI pathfinding data can be generated for a BSP in Sapien and imported into Prome
 
 # Importing Tags
 > [!NOTE]
-> All tags to be imported must be in the tags folder for the HEK tools directory Prometheus is configured to use. You cannot import tags from another folder or HEK tools directory. If your tags folder was setup using a symlink to another directory you must follow the symlink from the HEK tools directory Prometheus is configured to use.
+> All tags to be imported must be in the tags folder for the HEK tools directory Prometheus is configured to use. You cannot import tags from another folder or HEK tools directory.
 
 > [!NOTE] 
 > Right now all tags must be imported via a scenario tag, so if you only want to import something like a custom model you'll need to find a way to "shuttle" it through a scenario tag, ex: creating a scenario tag that references a crate tag that references your model.
