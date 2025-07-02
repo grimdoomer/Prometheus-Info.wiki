@@ -1,7 +1,7 @@
-Prometheus can be used to import and convert tags from the Halo 2 MCC editing kit to Xbox format. Currently Prometheus is only compatible with the October 2021 version of the Halo 2 MCC HEK. Tag files created with newer versions of the Halo 2 MCC HEK are *most likely* compatible with the 2021 version of the HEK, and thus Prometheus, but I have no thoroughly tested this myself. The following instructions will explain how to download the 2021 version of the Halo 2 MCC HEK through Steam.
+Prometheus can be used to import and convert tags from the Halo 2 MCC editing kit to Xbox format. Currently Prometheus is only compatible with the October 2021 version of the Halo 2 MCC HEK. Tag files created with newer versions of the Halo 2 MCC HEK are *most likely* compatible with the 2021 version of the HEK, and thus Prometheus, but I have not thoroughly tested this myself. The following instructions will explain how to download the 2021 version of the Halo 2 MCC HEK through Steam.
 
 # Downloading
-The 2021 version of the Halo 2 Mod Tools can be downloaded through Steam using the following command in the "Console" tab:
+The October 2021 version of the Halo 2 Mod Tools can be downloaded through Steam using the following command in the "Console" tab:
 ```
 download_depot 1613450 1613451 5487051664149536965
 ```
