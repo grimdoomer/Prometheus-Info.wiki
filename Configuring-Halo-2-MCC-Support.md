@@ -11,9 +11,7 @@ download_depot 1613450 1613451 5487051664149536965
 ![image](https://github.com/user-attachments/assets/0db17d73-1988-4b7a-b5a4-d8f54d83340a)
 
 3. Steam will give no visual indication that the download is in progress but once it completes it will print another line with the directory the mod tools were downloaded to, ex: `C:\Program Files (x86)\Steam\steamapps\content\app_1613450\depot_1613451`.
-4. Once the download is complete open the folder the mod tools were downloaded to. Next you'll need to create the data and tags folders, this can be done one of two ways:  
-  A. Extract the data.zip and tags.zip archives which will give you the stock tags that shipped with the 2021 version of the mod tools.  
-  B. Create a symlink in the 2021 mod tools folder to link to the tags and data folders in another (newer) installation of the mod tools.
+4. Once the download is complete open the folder the mod tools were downloaded to. Next you'll need to extract the tags.zip archive which will give you the stock tags that shipped with the 2021 version of the mod tools. Alternatively you can copy an existing tags folder from a newer version of the MCC mod tools.
 
 # Configuring Prometheus
 Once the 2021 version of the mod tools have been downloaded you'll need to configure Prometheus to use them:
