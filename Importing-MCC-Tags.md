@@ -17,6 +17,19 @@ Additionally, the following items have been tested and are mostly functional/sup
 The following items have been tested with varrying degrees of success:
 - Custom sounds
 
+## Lightmap Compatibility
+Before importing a BSP you must make sure it has a lightmap in the P8 format compatible with Xbox. The stock tags that come with the MCC HEK use lightmaps in the "truecolor" format which is not compatible with Xbox. You can check if the BSP already has a P8 format lightmap bitmap tag by looking for a tag in the same folder as the bsp with the name `<scenario name>_<bsp name>_lightmap_bitmaps.bitmap`, ex: `street_sweeper_street_sweeper_lightmap_bitmaps.bitmap`.  
+
+<img width="405" height="145" alt="image" src="https://github.com/user-attachments/assets/122780cb-45cf-4fd9-b52d-28522a597179" />
+
+If you only see a bitmap tag with "truecolor" in the name you'll need to regenerate the lightmap. To fix this you can simply generate a new lightmap for the BSP which will create lightmap bitmap tags in both formats, no further changes are required. You can generate a new lightmap using the following command from within the MCC HEK directory:
+```
+tool.exe lightmaps <scenario> <bsp> <quality>
+
+Example:
+tool.exe lightmaps "scenarios\multi\street_sweeper\street_sweeper" street_sweeper low
+```
+
 ## Map Design Considerations
 Due to Prometheus lacking various features as well as some technical limitations of it's ability to compile map files there's several things you'll want to consider when importing tags from MCC.
 
@@ -45,23 +58,11 @@ AI pathfinding data can be generated for a BSP in Sapien and imported into Prome
 > [!NOTE]
 > Only the first BSP linked in a scenario will be imported. Importing more than 1 BSP at a time is currently not supported but will be added in the future.
 
-Before importing a BSP you must make sure it has a lightmap in the P8 format compatible with Xbox. The stock tags that come with the MCC HEK use lightmaps in the "truecolor" format which is not compatible with Xbox. You can check if the BSP already has a P8 format lightmap bitmap tag by looking for a tag in the same folder as the bsp with the name `<scenario name>_<bsp name>_lightmap_bitmaps.bitmap`, ex: `street_sweeper_street_sweeper_lightmap_bitmaps.bitmap`.  
-
-<img width="405" height="145" alt="image" src="https://github.com/user-attachments/assets/122780cb-45cf-4fd9-b52d-28522a597179" />
-
-If you only see a bitmap tag with "truecolor" in the name you'll need to regenerate the lightmap. To fix this you can simply generate a new lightmap for the BSP which will create lightmap bitmap tags in both formats, no further changes are required. You can generate a new lightmap using the following command from within the MCC HEK directory:
-```
-tool.exe lightmaps <scenario> <bsp> <quality>
-
-Example:
-tool.exe lightmaps "scenarios\multi\street_sweeper\street_sweeper" street_sweeper low
-```
-
 Importing tags from the MCC HEK can be done with the following steps:
 1. In Prometheus open the tag repository you want to import the HEK tags into.
 2. Click on File->Import->HEK Tags. In the import dialog browse and select the HEK scenario tag you want to import.
 
-3. Click Next and Prometheus will analyze the scenario and referenced tags. Once the analysis is complete a list of any warnings/errors that were found will be displayed. These issues can include things like missing or incompatible tags, unsupported shader templates found, etc. These issues won't prevent you from importing your tags but it's recommended you fix them before import for best results.
+3. Click Next and Prometheus will analyze the scenario and referenced tags. Once the analysis is complete a list of any warnings/errors that were found will be displayed. These issues can include things like missing or incompatible tags, unsupported shader templates found, etc. These issues won't prevent you from importing your tags but it's recommended you fix them before import for best results. If you see errors about the lightmap not being compatible you'll need to regenerate an Xbox compatible lightmap using the instructions in the [Lightmap Compatibility](#lightmap-compatibility) section.
 ![image](https://github.com/user-attachments/assets/027971f3-8a38-48bd-b799-a4c7a2719785)
 
 4. In the Import Options section you'll be given a list of tags found from analyzing the scenario and can pick which tags to import. By default all tags that are not part of the stock tag list will be displayed and selected. Existing tags in the tag repository will be overwritten during import. Once you have selected the tags you want to import you can click Next.  
