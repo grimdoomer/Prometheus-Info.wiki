@@ -40,10 +40,22 @@ AI pathfinding data can be generated for a BSP in Sapien and imported into Prome
 > Right now all tags must be imported via a scenario tag, so if you only want to import something like a custom model you'll need to find a way to "shuttle" it through a scenario tag, ex: creating a scenario tag that references a crate tag that references your model.
 
 > [!NOTE]
-> Any BSP that's imported **must** have a corresponding lightmap associated with it. Importing a BSP with no lightmap is currently not supported.
+> Any BSP that's imported **must** have a corresponding lightmap associated with it. Importing a BSP with no lightmap is currently not supported. The lightmap must also be in P8 format as the "truecolor" format is not supported on Xbox. Generating a new lightmap for a bsp will automatically create lightmap bitmap tags in both formats, no additional changes are required.
 
 > [!NOTE]
 > Only the first BSP linked in a scenario will be imported. Importing more than 1 BSP at a time is currently not supported but will be added in the future.
+
+Before importing a BSP you must make sure it has a lightmap in the P8 format compatible with Xbox. The stock tags that come with the MCC HEK use lightmaps in the "truecolor" format which is not compatible with Xbox. You can check if the BSP already has a P8 format lightmap bitmap tag by looking for a tag in the same folder as the bsp with the name `<scenario name>_<bsp name>_lightmap_bitmaps.bitmap`, ex: `street_sweeper_street_sweeper_lightmap_bitmaps.bitmap`.  
+
+<img width="405" height="145" alt="image" src="https://github.com/user-attachments/assets/122780cb-45cf-4fd9-b52d-28522a597179" />
+
+If you only see a bitmap tag with "truecolor" in the name you'll need to regenerate the lightmap. To fix this you can simply generate a new lightmap for the BSP which will create lightmap bitmap tags in both formats, no further changes are required. You can generate a new lightmap using the following command from within the MCC HEK directory:
+```
+tool.exe lightmaps <scenario> <bsp> <quality>
+
+Example:
+tool.exe lightmaps "scenarios\multi\street_sweeper\street_sweeper" street_sweeper low
+```
 
 Importing tags from the MCC HEK can be done with the following steps:
 1. In Prometheus open the tag repository you want to import the HEK tags into.
