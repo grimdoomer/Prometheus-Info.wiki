@@ -42,6 +42,9 @@ AI pathfinding data can be generated for a BSP in Sapien and imported into Prome
 > [!NOTE]
 > Any BSP that's imported **must** have a corresponding lightmap associated with it. Importing a BSP with no lightmap is currently not supported.
 
+> [!NOTE]
+> Only the first BSP linked in a scenario will be imported. Importing more than 1 BSP at a time is currently not supported but will be added in the future.
+
 Importing tags from the MCC HEK can be done with the following steps:
 1. In Prometheus open the tag repository you want to import the HEK tags into.
 2. Click on File->Import->HEK Tags. In the import dialog browse and select the HEK scenario tag you want to import.
