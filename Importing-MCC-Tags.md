@@ -74,7 +74,7 @@ Importing tags from the MCC HEK can be done with the following steps:
 5. After clicking next the import process will start, this process will take several minutes to complete depending on how many tags you have selected for import. 
 ![image](https://github.com/user-attachments/assets/36e85180-9d71-4f0f-a73a-4852c6efb1a2)
 
-6. After the import process finishes you'll be able to find your imported tags in the active tag repository. You can also find a "HEKImportLog.txt" log file in the Prometheus application directory that can be used to diagnose issues encountered during the import process.
+6. After the import process finishes you'll be able to find your imported tags in the active tag repository. You can also find a "HEKImportLog.txt" log file in the Logs folder of Prometheus application directory that can be used to diagnose issues encountered during the import process.
 
 # Known Issues and Compatibility Problems
 There's a number of issues and compatibility problems that can arise when importing tags from the MCC HEK. Please refer to the following sections for known issues and workarounds.
